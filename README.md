@@ -1,114 +1,136 @@
-# LSU Moodle Theme SCSS Customizations
+# LSU Moodle Theme Customizations
 
-A collection of SCSS snippets used to refine the appearance, usability, and accessibility of LSU's Moodle interface. The snippets focus on LSU-inspired light and dark color palettes, gradebook readability, navigation, responsive controls, and selected Moodle/Boost Union interface elements.
+A collection of SCSS snippets and a JavaScript enhancement for improving the appearance, usability, and accessibility of LSU's Moodle sites. The styles are designed primarily for **Boost Union**, with LSU-inspired purple and gold, distinct light and dark palettes, understated gradebook category bands, improved navigation, and responsive course layouts.
 
 > [!IMPORTANT]
-> **This repository is not a standalone Moodle theme or installable Moodle plugin.** It contains SCSS overrides intended to be compiled by a compatible Moodle theme, principally **Boost Union**. Install or enable only the snippets appropriate for your site.
+> **This repository is not an installable Moodle theme or plugin.** The `.scss` files are theme overrides; the `.js` file is installed separately through Moodle's **Additional HTML** settings. Enable only the customizations appropriate for your site.
 
-## Contents
+## Repository contents
 
-| File | Purpose | Scope declared in snippet |
+The `main` branch contains **11 SCSS snippets** and **one JavaScript enhancement**.
+
+| File | Scope | What it does |
 | --- | --- | --- |
-| [`lsu_accessible_colors.scss`](lsu_accessible_colors.scss) | Defines LSU-inspired light/dark color variables and adjusts text, alerts, controls, surfaces, and Moodle's YUI file manager for improved contrast and legibility. | Global |
-| [`lsu_gradebookrows.scss`](lsu_gradebookrows.scss) | Refines grade report row backgrounds; provides subtle, contiguous grade-category bands and coordinated grade-item heading colors across category levels. | Global |
-| [`lsu_siteadmin.scss`](lsu_siteadmin.scss) | Tightens Site/Course Administration tree spacing, replaces branch indicators with chevrons, and customizes keyboard-focus styling. | Global |
-| [`lsu_table_highlights.scss`](lsu_table_highlights.scss) | Improves dark-mode table highlight/hover contrast, preserves danger-cell styling, and adds scheduled-task table separators. | Global |
-| [`lsu_boost_union_modal_width.scss`](lsu_boost_union_modal_width.scss) | Expands the course activity chooser to 80% of the viewport width and removes a conflicting inner width limit. | Course |
-| [`lsu_mobile_drawers.scss`](lsu_mobile_drawers.scss) | Repositions drawer-toggle buttons near the top of the viewport on mobile screens. | Global |
-| [`dark_mode_icons.scss`](dark_mode_icons.scss) | Applies readable dark-mode colors to Font Awesome icons and makes course activity/index SVG icons light-colored. | Global |
-| [`lsu_qol.scss`](lsu_qol.scss) | Makes assorted interface refinements to block menus, links, course-index hover states, drawers, and course-section corners. | Global |
+| [`lsu_accessible_colors.scss`](lsu_accessible_colors.scss) | Global | Defines light/dark LSU-inspired Moodle and Bootstrap color tokens; refines link, warning, activity-icon, form, alert, drawer, and YUI file-manager contrast and backgrounds. |
+| [`lsu_gradebookrows.scss`](lsu_gradebookrows.scss) | Global | Refines grade-report stripes and hover behavior; uses subtle alternating purple/gold category-level backgrounds, seamless category/filler bands, and coordinated grade-item title colors. |
+| [`lsu_table_highlights.scss`](lsu_table_highlights.scss) | Global | Improves dark-mode primary and hovered table rows, preserves danger-cell contrast in both modes, styles links/focus states, and separates scheduled-task rows. |
+| [`lsu_siteadmin.scss`](lsu_siteadmin.scss) | Global | Compacts the Site/Course Administration tree, draws branch chevrons, adjusts item spacing, and adds light/dark keyboard-focus outlines. |
+| [`lsu_hovermenubar.scss`](lsu_hovermenubar.scss) | Global | Turns user-navigation icons LSU gold on hover and gives them a brief `jiggle` animation. |
+| [`lsu_qol.scss`](lsu_qol.scss) | Global | Refines dark-mode link underlines on hover, course-index/admin hover colors, drawer surfaces, section corners, SVG icon rendering, and selected badges. |
+| [`dark_mode_icons.scss`](dark_mode_icons.scss) | Global | Uses the body text color for Font Awesome icons in dark mode and renders activity/course-index icon images white using a CSS filter. |
+| [`lsu_mobile_drawers.scss`](lsu_mobile_drawers.scss) | Global | Moves drawer-toggle buttons near the top of mobile viewports (at Bootstrap's `md` breakpoint and below). |
+| [`lsu_modal_width.scss`](lsu_modal_width.scss) | Global | Sets large/extra-large dialogs to `80vw`, centers the activity chooser, and removes a conflicting inner modal-content width limit. |
+| [`lsu_course_header_full_width.scss`](lsu_course_header_full_width.scss) | Course | Gives eligible Boost Union course pages a full-width, **scrolling** banner and a grid-based layout with edge-mounted drawer toggles, fixed desktop drawers, and mobile drawer overlays. |
+| [`lsu_section_header_delete.scss`](lsu_section_header_delete.scss) | Course | Hides `#courseheaderimage` in single-section course views. |
+| [`lsu_tinymce_source_editor.js`](lsu_tinymce_source_editor.js) | Site-wide Additional HTML | Adds dark-mode contrast and syntax highlighting to TinyMCE's HTML source editor, including CodeMirror content inside its shadow DOM. |
 
-Each SCSS file includes a metadata header describing its intent, author, and tested environment.
+Individual SCSS files retain their own metadata headers, author/license notices, and (where supplied) tested versions and browsers. The JavaScript file has its own installation comment.
 
-## Requirements and compatibility
+## Compatibility and prerequisites
 
-- A Moodle site with a theme that compiles **SCSS**. The intended integration is Boost Union's **SCSS snippets** feature.
-- Administrator access to configure the active theme and upload/enable snippets.
-- A theme/Bootstrap environment providing any SCSS variables or mixins referenced by the selected files. For example, `lsu_gradebookrows.scss` uses `$gray-100` and `$gray-900`; `lsu_mobile_drawers.scss` uses `media-breakpoint-down` and `$navbar-height`.
+- A Moodle site using **Boost Union** or another theme with a compatible SCSS compilation mechanism.
+- Administrator privileges to manage Boost Union SCSS snippets and, for the JavaScript enhancement, **Site administration → Appearance → Additional HTML**.
+- The Bootstrap/Moodle SCSS variables and mixins referenced in the snippets. Examples include `$navbar-height`, `$drawer-left-width`, `$drawer-right-width`, `$gray-100`, and `media-breakpoint-down`.
+- For `lsu_course_header_full_width.scss`, support for the CSS `:has()` selector and `subgrid`, together with the specific Boost Union course-header and drawer markup it targets.
+- For `lsu_tinymce_source_editor.js`, a TinyMCE HTML source dialog exposing the CodeMirror host selector used in the script (`[id$="_codeMirrorContainer"]`) and an accessible shadow root.
 
-The source headers report testing on **Moodle 4.5.4** for several snippets and **Moodle 5.3** for others. This is **not** a blanket compatibility guarantee: the snippets were authored and tested individually, and Boost Union/Moodle markup may differ across versions. In particular, `lsu_boost_union_modal_width.scss` notes that browser verification is pending.
+The source headers reference testing on **Moodle 4.5.4** and **Moodle 5.3** for various snippets; some identify particular browsers, and some do not provide a tested-version statement. These declarations are *file-specific*, not a guarantee that every customization works unchanged across all Moodle, Boost Union, or browser versions.
 
-## Install with Boost Union
+## Install the SCSS with Boost Union
 
-1. Download the repository as a ZIP using **Code → Download ZIP** on GitHub, or create a ZIP containing the desired `.scss` files.
-2. In Moodle, navigate to **Site administration → Appearance → Boost Union → SCSS snippets → Settings**.
-3. Enable **uploaded snippets**, upload the ZIP in the **Upload snippets** setting, and save.
-4. Open **SCSS snippets → Overview** and enable the snippets you want to apply.
-5. Review the enabled snippet order: Boost Union adds snippets sequentially to its SCSS stack, so later rules can override earlier ones.
-6. Test the changes in a staging environment in **both light and dark modes**, including mobile layouts, before rolling them out to production.
+1. Download the desired `.scss` files. If using **Upload snippets** with a ZIP, create a ZIP containing the **SCSS files only**; the `.js` file is not an SCSS snippet.
+2. In Moodle, open **Site administration → Appearance → Boost Union → SCSS snippets → Settings**.
+3. Enable uploaded snippets, upload the SCSS ZIP, and save your settings.
+4. Open **SCSS snippets → Overview**, enable the required snippets, and set their order if necessary.
+5. Purge Moodle/theme caches if changes are not reflected, then test in light and dark modes and at desktop, tablet, and mobile widths.
 
-Boost Union generally purges the theme cache when snippet settings are changed. If a change does not appear, purge Moodle caches and inspect the compiled SCSS output or browser developer tools for selector conflicts.
+A useful starting point is to load the general color overrides first, followed by the more targeted gradebook, table, navigation, and course-layout overrides. **Cascade order matters**: later snippets may override earlier rules. Introduce changes one at a time on a test site so regressions are easy to isolate.
 
-**Tip:** Start with one snippet at a time. `lsu_accessible_colors.scss` establishes broad color overrides, while `lsu_gradebookrows.scss`, `lsu_table_highlights.scss`, and `lsu_qol.scss` contain rules that may overlap in some contexts. Apply the most specific correction after the more general rules when cascade order matters.
+For more information about the integration, see [Boost Union](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union) and [Boost Union community snippets](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union_snippets).
 
-For details on the feature, see the [Boost Union theme repository](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union) and its [community SCSS snippets repository](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union_snippets).
+### Alternative: integrate SCSS directly into a theme
 
-## Alternative: integrate SCSS into a theme
+Selected files can be included in a custom SCSS-capable theme after any needed Bootstrap/Moodle variables and mixins are available. Load overrides after the styles they are intended to replace. Do **not** paste SCSS containing variables, mixins, loops, or nested selectors into a plain CSS-only field, and do not load the same snippet through two mechanisms.
 
-Developers maintaining a custom Boost/Boost Union-based theme can integrate selected snippets into the theme's SCSS build process. This is an **alternative** to uploading snippets through Boost Union; it is not the same as installing this repository under Moodle's `theme/` directory.
+`lsu_accessible_colors.scss` includes YUI file-manager overrides intended to take effect after Moodle's core styling. Keep that load-order requirement in mind if integrating it outside Boost Union's snippets feature.
 
-When integrating manually:
+## Install the TinyMCE JavaScript
 
-- Ensure Bootstrap/Moodle SCSS variables and mixins are available before compiling files that use them.
-- Load local overrides *after* the core styles they are intended to adjust.
-- Retain the light/dark-mode selectors such as `[data-bs-theme="dark"]`.
-- Avoid loading the same snippet twice through both the theme build and the Boost Union snippets feature.
+**Do not upload `lsu_tinymce_source_editor.js` as a Boost Union SCSS snippet.** It must execute as JavaScript on Moodle pages.
 
-Copying these SCSS files verbatim into a plain CSS-only setting will **not** work for files containing SCSS variables, mixins, loops, or nested selectors.
+1. Open [`lsu_tinymce_source_editor.js`](lsu_tinymce_source_editor.js) and copy its **entire contents**.
+2. In Moodle, go to **Site administration → Appearance → Additional HTML**.
+3. Paste the code into **Before BODY is closed** and save.
+4. The file **already includes opening and closing `<script>` tags**. Do not wrap it in another pair.
+5. Open an editing page, switch Moodle to **dark mode**, launch TinyMCE's **HTML source** editor, and confirm that the editor background, gutters, selection, HTML tags, and quoted strings have clear contrast.
 
-## Design and accessibility notes
+The script watches for dynamically created source dialogs with `MutationObserver`, locates the CodeMirror editor inside its shadow root, and inserts contrast styles. It detects generated CodeMirror token classes at runtime so it does not rely on a single build-specific class name. Its changes are scoped to supported **dark-mode** source dialogs, rather than the ordinary TinyMCE editing surface.
 
-The customization palette uses LSU purple (`#461d7c`) and gold (`#fdd023`) as visual references, with restrained surface and border tones and separate colors for light and dark modes. The aim is to improve clarity without introducing heavy borders or aggressive table highlighting.
+**Maintenance note:** the code depends on TinyMCE/CodeMirror DOM structure. Re-test after editor upgrades. Its styles are inserted when an eligible dialog is detected in dark mode; switching theme modes while an existing source dialog stays open should be tested separately.
 
-Some overrides use `!important` because they must take precedence over Moodle/Bootstrap component styling. That also means they may interact with site-specific presets, third-party plugins, or future Moodle upgrades.
+## Implementation notes
 
-**Accessibility review is still required.** These files do not constitute a WCAG conformance certification. In particular:
+### Course header, drawers, and single-section pages
 
-- `lsu_qol.scss` removes outlines and box shadows from focused elements inside `.block`; check that affected interactive controls retain a visible keyboard focus indicator elsewhere.
-- `dark_mode_icons.scss` applies broad icon-color overrides and a CSS filter to selected activity SVGs; review status/semantic icons to make sure meaningful colors are not lost.
-- Test link visibility, focus indicators, text/background contrast, danger states, gradebook headers, and file-manager controls with actual site content.
+`lsu_course_header_full_width.scss` applies to **course-view pages** matching its Boost Union stacked-header-with-image and page-wrapper selectors. It uses CSS grid/subgrid and `:has()` to restructure the page while preserving Moodle's existing elements. Its purpose is to let the course banner **scroll normally with the page**, while desktop drawer panels and drawer toggles remain positioned independently.
+
+- On wider viewports, showing a drawer changes its corresponding grid track instead of laying the drawer over the course content; the left and right toggles are fixed at the window edges.
+- At widths below `992px`, the layout changes to drawer overlays with reduced banner height and adjusted title/navigation spacing.
+- The banner receives a subtle bottom border: white in dark mode and `var(--bu-navbar-bg)` by default in light mode.
+- The banner is hidden on `.single-section-page` views.
+
+`lsu_section_header_delete.scss` independently contains the same single-section hiding rule. It can be enabled on its own when the full-width course-header layout is not enabled; using both is normally **redundant for that rule**.
+
+`lsu_mobile_drawers.scss` adjusts the general mobile drawer-toggle position, independently of the more extensive course-layout styling. Check both snippets together on eligible course pages as well as dashboards, activity pages, and other non-course views.
+
+### Gradebook and table styling
+
+`lsu_gradebookrows.scss` applies category-level background colors to category and filler cells for levels 1–24. It intentionally restricts its `tr.heading` changes to grade-item header cells (`th.item`, `th.categoryitem`, and `th.courseitem`), leaving structural name/email header cells alone. It also limits changes to the actual grade-item title instead of overriding heading-cell borders, padding, and focus treatments.
+
+`lsu_table_highlights.scss` supplies a separate set of general Bootstrap table rules. In dark mode it distinguishes `table-primary` rows from hover states, keeps `.table-danger` cells visibly distinct, and improves action-link readability. Light mode retains a danger highlight, while scheduled-task tables receive dark-mode row separators. Test grade-report tables when both table and gradebook snippets are active because their table selectors can overlap.
+
+### Color, navigation, and icon behavior
+
+`lsu_accessible_colors.scss` defines custom `--mds-*` and Bootstrap runtime tokens for light and dark modes, including typography, borders, feedback colors, focus rings, surfaces, and Moodle activity icons. It also adjusts the YUI file manager's alternating rows and dark-mode controls.
+
+`dark_mode_icons.scss` globally changes Font Awesome colors in dark mode and applies white-rendering filters to selected activity/course-index images. `lsu_qol.scss` adds specific SVG handling for course sections and book content, including pluginfile-hosted SVG images. **Filters may remove semantic colors** from an icon or illustration; verify that affected assets still communicate their meaning.
+
+`lsu_hovermenubar.scss` animates icons when navigation links are hovered. The current source does not include a `prefers-reduced-motion` exception, so consider reduced-motion behavior when evaluating accessibility.
+
+`lsu_qol.scss` also removes outlines and box shadows from focused elements inside `.block`. Check keyboard focus visibility closely, since focus indication may need another rule to remain perceivable.
+
+### Modal sizing
+
+`lsu_modal_width.scss` changes `.modal-lg` and `.modal-xl` widths to `80vw` and explicitly sizes/centers the course activity chooser. It also applies a broad `.modal-content { max-width: 100%; }` override. Check dialogs on smaller viewports and in plugins that provide their own modal dimensions.
 
 ## Recommended regression checks
 
-After enabling, updating, or reordering snippets, verify:
+After changing snippets or Moodle/Boost Union versions, verify:
 
-- **Gradebook:** grader report, user report, single view, category nesting, heading cells, row hovers, and light/dark modes.
-- **Administration navigation:** Site Administration and Course Administration trees, branch chevrons, keyboard tab navigation, and focus visibility.
-- **Tables:** primary/danger states, hovered rows, scheduled tasks, and action links/icons.
-- **Course editing:** activity chooser width, course index, activity icons, and section corners.
-- **Responsive layout:** left/right drawers and drawer-toggle placement on narrow screens.
-- **File manager:** alternating rows, toolbars, and icon visibility in light and dark modes.
+- **Theme modes:** pages in both light and dark mode; text, icon, link, alert, form-control, and focus contrast.
+- **Gradebook:** grader report, user report, single view, nested category levels, tinted headers, alternating rows, heading cells, and hover/focus states.
+- **Course layouts:** stacked course banner, single-section view, course index, block drawer, title/icon spacing, and page scrolling.
+- **Responsive behavior:** drawer toggles, overlays, and expanded desktop drawers at both sides of the `768px` and `992px` breakpoints.
+- **Navigation:** Site/Course Administration tree, menu hover animation, link underlines, hover backgrounds, and keyboard navigation.
+- **Dialogs/editor:** large and extra-large modals, activity chooser, and TinyMCE HTML source editor (including empty source documents).
+- **Tables and file manager:** highlighted/danger rows, scheduled tasks, YUI alternating rows, toolbar icons, and image previews.
+- **SVGs:** course-section and activity images that contain meaningful colored detail.
 
-## Updating or troubleshooting
+These files are intended to **improve** accessibility; inclusion in this repository is **not** a WCAG conformance certification. Validate contrast, keyboard access, focus appearance, and responsive behavior against the actual site.
 
-To update a snippet, replace the uploaded source with the newer `.scss` file or ZIP, save the Boost Union snippet settings, and confirm that the intended snippet is enabled on **Overview**. Recheck the order and purge caches if necessary.
+## Updating and troubleshooting
 
-If styling breaks or fails to appear:
+If a change does not appear, verify that the correct uploaded snippet is enabled, check the compiled styles in browser developer tools, and purge Moodle caches. If compilation fails, verify SCSS variable/mixin availability. If a layout breaks, disable the most recently enabled snippet first and inspect CSS precedence, matching selectors, and the site's `data-bs-theme` value.
 
-1. Disable the most recently enabled snippet to isolate the regression.
-2. Check the browser developer tools for winning CSS selectors and inherited Bootstrap variables.
-3. Check for SCSS compilation errors, especially when a snippet references unavailable variables or mixins.
-4. Verify the current page's `data-bs-theme` value and whether selectors still match your Moodle version.
-5. Look for conflicts between broad table, block, or icon overrides and the active theme's own rules.
+For the TinyMCE JavaScript, check that the Additional HTML code was saved with exactly one outer pair of `<script>` tags, and that the active source editor still renders the expected CodeMirror host and shadow DOM. For the full-width course header, confirm that the page has the required stacked header/image and matching wrapper before expecting the layout rules to apply.
 
 ## Contributing
 
-Changes that improve accessibility, maintainability, or compatibility are welcome through [GitHub issues](https://github.com/lsuonline/lsu_theme_base/issues) and pull requests.
-
-When submitting a snippet change, please include:
-
-- The affected file and a clear explanation of the issue and proposed behavior.
-- Moodle and Boost Union versions used for testing.
-- Browsers and operating systems tested, including relevant mobile devices.
-- Light- and dark-mode results and, when useful, before/after screenshots.
-- Notes about affected selectors, accessibility considerations, and interaction with other snippets.
-
-Preserve the existing file headers and license notices when modifying source files.
+Issues and pull requests are welcome. Include the affected file, Moodle/Boost Union version, relevant browser/device, reproduction steps, and results in both light and dark modes. Screenshots are helpful for layout and accessibility changes. Preserve the existing source-file documentation, credits, and license notices.
 
 ## License and credits
 
-This project is distributed under the **GNU General Public License, version 3**. See [LICENSE](LICENSE).
+Distributed under the **GNU General Public License, version 3**. See [LICENSE](LICENSE).
 
-The SCSS source headers credit **Robert Russo** (2026); certain files also carry **Louisiana State University** copyright notices. Individual file headers contain additional attribution and testing notes.
+Source-file headers credit Robert Russo (2026), and several also include Louisiana State University copyright notices. See each file for its precise attribution and license terms. These are LSU-specific customizations, not a distribution of Moodle core or a standalone Moodle theme.
 
-This repository collects LSU-specific styling customizations and is not an official Moodle core theme distribution.
