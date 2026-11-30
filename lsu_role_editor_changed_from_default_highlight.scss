@@ -1,0 +1,26 @@
+/**
+ * Snippet Title: LSU role editor changed from default highlight
+ * Scope:         global
+ * Goal:          eyecandy
+ * Description:   On the Define roles page, color the selected capability cell when
+ *                that choice is not the role default. Saved and unsaved differences
+ *                are both included. The default cell keeps Moodle's highlight.
+ * Creator:       Steve Mattsen
+ * Tested on:     Moodle 5.3, Safari for mac, Firefox for mac, Chrome for mac.
+ *
+ * @copyright     2026 Steve Mattsen
+ * @copyright     2026 Louisiana State University
+ * @author        Steve Mattsen <smatts3@lsu.edu>
+ * @license       http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+// .capdefault is the archetype default (for example Allow). Highlight the
+// selected cell whenever it is some other permission, including values that
+// were already saved. The table-state variables keep Bootstrap's inset overlay
+// the same color.
+#page-admin-roles-define td:not(.capdefault):has(input[type="radio"]:checked) {
+    --bs-table-bg: #fecccb;
+    --bs-table-bg-state: #fecccb;
+    --bs-table-accent-bg: #fecccb;
+    background-color: #fecccb;
+}
