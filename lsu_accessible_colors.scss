@@ -384,6 +384,14 @@
     .path-mod-book .btn-previous, .path-mod-book .btn-next {
         background-color: unset;
     }
+
+    #page-grade-grading-manage .gradingform_rubric .criterion.odd td {
+        background-color: unset;
+    }
+
+    #page-grade-grading-manage .gradingform_rubric .criterion .score {
+        color: #47AA46;
+    }
 }
 
 [data-bs-theme="light"] {
