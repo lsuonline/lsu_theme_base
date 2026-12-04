@@ -39,4 +39,9 @@
     .courseindex-cmicon-icon img.icon {
         filter: brightness(0) invert(1) !important;
     }
+
+    .fileuploadsubmission img.icon[src*="boost_union"],
+    img[src*="PD.png"] {
+        filter: brightness(0) invert(1);
+    }
 }

@@ -380,6 +380,10 @@
             background-color: #9C93A0;
         }
     }
+
+    .path-mod-book .btn-previous, .path-mod-book .btn-next {
+        background-color: unset;
+    }
 }
 
 [data-bs-theme="light"] {
